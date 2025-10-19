@@ -67,26 +67,8 @@ def split_with_sep(s: str, sep: str):
 
 
 def merge_stream(s, goals):
-    for element in s:
-        matching_goals = [g for g in goals if g.startswith(element)]
-        if not matching_goals:
-            yield element
-            continue
-        next_element = next(s, None)
-        if not next_element:
-            yield element
-            continue
-
-        twice_matching_goals = [
-            g for g in matching_goals if (element + next_element) == g
-        ]
-        if len(twice_matching_goals) > 1:
-            raise ValueError("Should not reach here")
-        elif twice_matching_goals:
-            yield twice_matching_goals[0]
-        else:
-            yield element
-            yield next_element
+    """TODO: Implement this function"""
+    pass
 
 
 def _split_on_string_token(token: str, value: str):

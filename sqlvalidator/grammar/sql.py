@@ -340,10 +340,8 @@ class OrderByClause(Expression):
         )
 
     def validate(self, known_fields, select_expressions):
-        errors = super().validate(known_fields)
-        for arg in self.args:
-            errors += arg.validate(known_fields, select_expressions)
-        return errors
+        """TODO: Implement this function"""
+        pass
 
 
 class OrderByItem(Expression):
@@ -462,12 +460,8 @@ class FunctionCall(Expression):
         )
 
     def __eq__(self, other):
-        return (
-            type(self) == type(other)
-            and self.function_name == other.function_name
-            and len(self.args) == len(other.args)
-            and all(a == o for a, o in zip(self.args, other.args))
-        )
+        """TODO: Implement this function"""
+        pass
 
 
 class CastFunctionCall(FunctionCall):
@@ -745,10 +739,9 @@ class Parenthesis(Expression):
     @property
     def value(self):
         if isinstance(self.args[0], Parenthesis):
-            return self.args[0].value
-        return self.args[0]
-
-    def validate(self, known_fields):
+    def value(self):
+        """TODO: Implement this function"""
+        pass
         errors = super().validate(known_fields)
         for a in self.args:
             errors += a.validate(known_fields)
@@ -898,7 +891,7 @@ class Unnest(Expression):
         )
 
 
-class Join(Expression):
+class Join():
     VALUES = ("join", "inner", "left", "right", "full", "cross", "outer", ",")
 
     def __init__(self, join_type, left_from, right_from, on, using):
@@ -1083,9 +1076,8 @@ class Condition(Expression):
         self.right_hand = right_hand
 
     def __str__(self):
-        return "{} {} {}".format(
-            transform(self.value), self.predicate.upper(), transform(self.right_hand)
-        )
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
         return "<Condition: {!r} {} {!r}>".format(
@@ -1100,7 +1092,8 @@ class Condition(Expression):
 
     @property
     def return_type(self):
-        return bool
+        """TODO: Implement this function"""
+        pass
 
 
 class BooleanCondition(Expression):

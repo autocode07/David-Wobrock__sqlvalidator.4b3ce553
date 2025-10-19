@@ -5,23 +5,18 @@ from sqlvalidator.grammar.tokeniser import to_tokens
 
 
 class SQLQuery:
-    def __init__(self, sql: str):
-        self.sql = sql
-        self.validated = False
-        self.errors: List[str] = []
 
-    def is_valid(self) -> bool:
-        if not self.validated:
-            self._validate()
-        return len(self.errors) == 0
+    def __init__(self, sql: str):
+        """TODO: Implement this function"""
+        pass
+
+    def is_valid(self) ->bool:
+        """TODO: Implement this function"""
+        pass
 
     def _validate(self):
-        self.validated = True
-        try:
-            select_statement = SQLStatementParser.parse(to_tokens(self.sql))
-            self.errors = select_statement.validate()
-        except ParsingError as ex:
-            self.errors.append(str(ex))
+        """TODO: Implement this function"""
+        pass
 
 
 def parse(sql: str) -> SQLQuery:

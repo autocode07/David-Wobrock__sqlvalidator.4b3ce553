@@ -347,10 +347,11 @@ class SetOperatorTypeParser:
 
 
 class WhereClauseParser:
+
     @staticmethod
     def parse(tokens):
-        expression = ExpressionParser.parse(tokens)
-        return WhereClause(expression)
+        """TODO: Implement this function"""
+        pass
 
 
 class GroupByParser:
