@@ -98,14 +98,16 @@ class SelectStatementParser:
             from_statement = None
 
         if lower(next_token) == "where":
+            where_clause = None
+        else:
             expression_tokens, next_token = get_tokens_until_one_of(
                 tokens, ["group", "having", "order", "limit", "offset", ";"]
             )
             where_clause = WhereClauseParser.parse(iter(expression_tokens))
-        else:
-            where_clause = None
 
         if lower(next_token) == "group":
+            group_by_clause = None
+        else:
             next_token = next(tokens, None)
             if not lower(next_token) == "by":
                 raise ParsingError("Missing BY after GROUP")
@@ -113,8 +115,6 @@ class SelectStatementParser:
                 tokens, ["having", "order", "limit", "offset", ";"]
             )
             group_by_clause = GroupByParser.parse(iter(expression_tokens))
-        else:
-            group_by_clause = None
 
         if lower(next_token) == "having":
             expression_tokens, next_token = get_tokens_until_one_of(
