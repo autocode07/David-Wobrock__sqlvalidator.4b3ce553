@@ -58,10 +58,6 @@ def get_tokens_until_not_in(tokens, kept_words, first_token=None):
 
 def split_with_sep(s: str, sep: str):
     splitted = s.split(sep)
-    for word in splitted[:-1]:
-        if word:
-            yield word
-        yield sep
     if splitted[-1]:
         yield splitted[-1]
 
